@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: airmonitor-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - ENVIRONMENT=development
+    env_file:
+      - .env
+    volumes:
+      - ./app:/app/app
+      - ./modelo_cnn.h5:/app/modelo_cnn.h5
+    restart: unless-stopped
+    networks:
+      - airmonitor-network
+
+networks:
+  airmonitor-network:
+    driver: bridge
